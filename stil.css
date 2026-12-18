@@ -25,3 +25,17 @@ button {
     border-radius: 6px;
     cursor: pointer;
 }
+#ilanlar {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+#ilanlar > li {
+    border: 1px solid var(--ana);
+    border-radius: 8px;
+    padding: 1rem;
+    background: hsl(var(--ton) 60% 95%);
+}
