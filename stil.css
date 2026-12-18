@@ -39,3 +39,8 @@ button {
     padding: 1rem;
     background: hsl(var(--ton) 60% 95%);
 }
+#liste-sayisi {
+    font-size: 1rem;
+    font-weight: normal;
+    color: black;
+}
