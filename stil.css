@@ -1,0 +1,27 @@
+:root {
+    --ton: 27;
+    --ana: hsl(var(--ton) 60% 35%);
+}
+body {
+    font-family: system-ui, sans-serif;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+h1, h2 {
+    color: var(--ana);
+}
+
+a {
+    color: var(--ana);
+}
+
+button {
+    background: var(--ana);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
