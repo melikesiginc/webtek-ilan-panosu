@@ -1,6 +1,6 @@
 // app.js: ilanlar.json dosyasını okur ve ilanları kart olarak sayfaya basar.
 // Sayfayı Live Server ile açın. file:// ile açılan sayfada fetch çalışmaz.
-
+import { ilanlariGetir } from "./veri.js";
 const ADRES = "ilanlar.json";
 const $ = (secici) => document.querySelector(secici);
 
@@ -83,21 +83,14 @@ function suz() {
 async function baslat() {
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
-        const yanit = await fetch(ADRES);
-
-    // TAMAMLAYIN 1: Yanıt başarılı değilse (örneğin 404) bir hata fırlatın.
-    // Hata mesajında yanıtın durum kodu yazsın.
-    if (!yanit.ok) {
-      throw new Error("Sunucu " + yanit.status + " döndü");
-    }
-
-    ilanlar = await yanit.json(); // TAMAMLAYIN 2: Yanıtın gövdesini JSON olarak okuyun.
+    ilanlar = await ilanlariGetir(ADRES);
     suz();
     sayaciGuncelle();
   } catch (hata) {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
-  }}
-  $("#alan").addEventListener("change", suz);
+  }
+}
+$("#alan").addEventListener("change", suz);
 $("#arama").addEventListener("input", suz);
 $("#ilanlar").addEventListener("click", (e) => {
   const dugme = e.target.closest(".basvur");
